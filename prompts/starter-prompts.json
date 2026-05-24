@@ -1,0 +1,56 @@
+[
+  {
+    "id": "text-simple-explanation-sk",
+    "category": "text",
+    "title": "Jednoduche technicke vysvetlenie",
+    "prompt": "Vysvetli po slovensky jednoducho a prakticky, co je vektorova databaza. Pouzi prirovnanie a pridaj jeden realny priklad pouzitia."
+  },
+  {
+    "id": "text-professional-rewrite-sk",
+    "category": "text",
+    "title": "Profesionalnejsi prepis",
+    "prompt": "Prepis tento text tak, aby bol profesionalnejsi, ale stale ludsky a prirodzeny: \"Ahoj, nestihol som to dnes dokoncit, lebo sa mi natiahli ine veci. Poslem to zajtra rano.\""
+  },
+  {
+    "id": "text-five-bullets-sk",
+    "category": "text",
+    "title": "Zhrnutie do piatich bodov",
+    "prompt": "Zhrn nasledujuci text do piatich bodov: Lokalne LLM modely su uzitocne pri testovani promptov, rychlych experimentoch a praci s citlivejsimi datami. Ich kvalita zavisi od velkosti modelu, kvantizacie, dostupnej RAM a typu ulohy. Mensie modely su rychlejsie, ale casto menej presne. Vacsie modely vedia lepsie uvazovat, no potrebuju viac pamate a su pomalsie. Pri vybere modelu treba testovat rovnake ulohy a zapisovat vysledky."
+  },
+  {
+    "id": "code-explain-shell",
+    "category": "code",
+    "title": "Vysvetlenie shell scriptu",
+    "prompt": "Vysvetli po slovensky tento shell script riadok po riadku:\n\n#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p backups\ncp notes/*.md backups/\nfind backups -type f -mtime +30 -delete"
+  },
+  {
+    "id": "code-python-file-sorter",
+    "category": "code",
+    "title": "Navrh Python scriptu",
+    "prompt": "Navrhni jednoduchy Python script, ktory v zadanom priecinku roztriedi subory podla pripony do podpriecinkov. Pridaj kratke vysvetlenie a upozorni na rizika."
+  },
+  {
+    "id": "code-find-bug",
+    "category": "code",
+    "title": "Najdenie chyby v kode",
+    "prompt": "Najdi chybu v tomto kode, vysvetli preco vznikne a navrhni opravu:\n\nitems = [\"a\", \"b\", \"c\"]\nfor i in range(len(items) + 1):\n    print(items[i])"
+  },
+  {
+    "id": "work-commit-message",
+    "category": "work",
+    "title": "Commit message",
+    "prompt": "Navrhni kratku commit message po anglicky pre zmenu, ktora pridala benchmark sablony, starter prompty a skript na testovanie lokalnych LLM modelov."
+  },
+  {
+    "id": "work-project-checklist",
+    "category": "work",
+    "title": "Checklist pre technicky projekt",
+    "prompt": "Vytvor prakticky checklist pre novy technicky projekt. Ma byt kratky, pouzitelny a rozdeleny na pripravu, implementaciu, testovanie a dokumentaciu."
+  },
+  {
+    "id": "work-daily-plan",
+    "category": "work",
+    "title": "Denný pracovny plan",
+    "prompt": "Priprav kratky denny pracovny plan pre vyvojara, ktory chce dnes 2 hodiny testovat lokalne LLM modely a zapisat vysledky."
+  }
+]

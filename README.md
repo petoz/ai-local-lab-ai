@@ -16,7 +16,7 @@ Cieľ projektu je šetriť platené API tokeny, skúšať modely na vlastných �
 
 - Runtime: Ollama
 - UI: Open WebUI alebo LM Studio
-- CLI testovanie: vlastné skripty v `scripts/`
+- CLI testovanie: `scripts/run-ollama-benchmark.sh`
 - Dokumentácia: priečinok `docs/`
 - Benchmarky a testovacie úlohy: priečinky `benchmarks/` a `tasks/`
 
@@ -42,6 +42,23 @@ local-ai-lab/
 3. Otestovať základné úlohy zo súboru `tasks/starter-tasks.md`.
 4. Zapísať výsledky do `benchmarks/`.
 5. Vybrať modely, ktoré dávajú zmysel pre denné použitie.
+
+## Rýchly benchmark cez Ollama
+
+Po nainštalovaní Ollama a stiahnutí modelu:
+
+```bash
+ollama pull MODEL
+./scripts/run-ollama-benchmark.sh MODEL
+```
+
+Skript použije prompty z `prompts/starter-prompts.json` a vytvorí Markdown report v `benchmarks/`.
+
+Pri modeloch Qwen3 skript v predvolenom režime používa `--think=false`, aby sa do benchmarkov nemiešala interná reasoning časť. Thinking režim sa dá zapnúť cielene:
+
+```bash
+OLLAMA_THINKING_MODE=on ./scripts/run-ollama-benchmark.sh qwen3:8b
+```
 
 ## Kandidáti na prvé modely
 
