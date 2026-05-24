@@ -1,0 +1,44 @@
+[
+  {
+    "id": "k8s-explain-deployment-service",
+    "category": "k8s",
+    "title": "Explain Deployment and Service",
+    "prompt": "Explain in Slovak what this Kubernetes Deployment and Service do. Mention the role of labels, selector, port, and targetPort.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.27\n          ports:\n            - containerPort: 80\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n    - port: 8080\n      targetPort: 80\n```"
+  },
+  {
+    "id": "helm-find-values-bug",
+    "category": "helm",
+    "title": "Find Helm values bug",
+    "prompt": "Find the likely bug in these Helm values and template snippets. Explain the problem and propose a corrected version.\n\nvalues.yaml:\n```yaml\nservice:\n  port: \"8080\"\n  targetPort: 80\n```\n\ntemplates/service.yaml:\n```yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: {{ include \"app.fullname\" . }}\nspec:\n  ports:\n    - port: {{ .Values.service.port }}\n      targetPort: {{ .Values.service.targetPort }}\n  selector:\n    app.kubernetes.io/name: {{ include \"app.name\" . }}\n```"
+  },
+  {
+    "id": "k8s-debug-crashloop",
+    "category": "k8s",
+    "title": "Debug CrashLoopBackOff",
+    "prompt": "Create a concise step-by-step debugging checklist for a Kubernetes Pod in CrashLoopBackOff. Use kubectl commands and explain briefly what each command is checking."
+  },
+  {
+    "id": "k8s-resource-limits",
+    "category": "k8s",
+    "title": "Add resource requests and limits",
+    "prompt": "Add reasonable CPU and memory requests and limits to this container. Explain the difference between requests and limits in Slovak.\n\n```yaml\ncontainers:\n  - name: api\n    image: registry.example.com/api:1.2.3\n    ports:\n      - containerPort: 8080\n```"
+  },
+  {
+    "id": "helm-template-configmap",
+    "category": "helm",
+    "title": "Write Helm ConfigMap template",
+    "prompt": "Write a simple Helm template for a ConfigMap named with `{{ include \"app.fullname\" . }}`. It should include two values from `.Values.config`: `LOG_LEVEL` and `FEATURE_FLAG`. Also provide a minimal values.yaml example."
+  },
+  {
+    "id": "k8s-readiness-liveness",
+    "category": "k8s",
+    "title": "Explain probes and propose YAML",
+    "prompt": "Explain the difference between readinessProbe and livenessProbe in Slovak. Then add both probes to a container that serves HTTP on port 8080 with health endpoints `/ready` and `/health`."
+  },
+  {
+    "id": "k8s-yaml-review",
+    "category": "k8s",
+    "title": "Review risky YAML",
+    "prompt": "Review this Kubernetes YAML for mistakes or risky choices. Focus on correctness, production readiness, and operational risks.\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: payments\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: payment\n  template:\n    metadata:\n      labels:\n        app: payments\n    spec:\n      containers:\n        - name: payments\n          image: payments:latest\n          env:\n            - name: DATABASE_URL\n              value: postgres://user:password@db:5432/payments\n          ports:\n            - containerPort: 8080\n```"
+  }
+]

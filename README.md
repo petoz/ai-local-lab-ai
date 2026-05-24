@@ -60,6 +60,12 @@ Pri modeloch Qwen3 skript v predvolenom režime používa `--think=false`, aby s
 OLLAMA_THINKING_MODE=on ./scripts/run-ollama-benchmark.sh qwen3:8b
 ```
 
+Pre DevOps/Kubernetes testy:
+
+```bash
+./scripts/run-ollama-benchmark.sh qwen3:8b prompts/k8s-helm-prompts.json
+```
+
 ## Kandidáti na prvé modely
 
 Presný výber závisí od RAM a typu Mac mini. Začneme konzervatívne:
